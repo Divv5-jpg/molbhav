@@ -159,13 +159,36 @@ export function detectMarket(text) {
   return best ? best.market : null;
 }
 
+
+const DEV_WORDS = [
+  ['बारह सौ', 'barah sau'], ['पांच सौ', 'paanch sau'], ['पाँच सौ', 'paanch sau'],
+  ['डेढ़ सौ', 'dedh sau'], ['ढाई सौ', 'dhai sau'], ['साढ़े चार सौ', 'saade chaar sau'],
+  ['दो हज़ार', 'do hazaar'], ['एक हज़ार', 'ek hazaar'], ['हज़ार', 'hazaar'], ['हजार', 'hazaar'],
+  ['बोल रहा है', 'bol raha hai'], ['बोल रहे हैं', 'bol rahe hain'],
+  ['कुर्ती', 'kurti'], ['कुर्ता', 'kurta'], ['जींस', 'jeans'], ['चप्पल', 'chappal'],
+  ['सैंडल', 'sandal'], ['बैग', 'bag'], ['कॉटन', 'cotton'], ['के लिए', 'ke liye'],
+  ['दो', 'do'], ['सौ', 'sau'], ['में', 'mein'], ['ले लिया', 'le liya'],
+  ['लिया', 'liya'], ['कम करो', 'kam karo'], ['छोड़ दूं', 'chhod du'], ['फिर से बोलो', 'phir se bolo'],
+  ['लाजपत नगर', 'lajpat nagar'], ['सरोजिनी नगर', 'sarojini nagar'], ['कमर्शियल स्ट्रीट', 'commercial street']
+];
+
+function cleanInput(text) {
+  let s = String(text || '')
+    .replace(/[\u00A0\u200B-\u200D\uFEFF]/g, ' ')
+    .replace(/[\u0966-\u096F]/g, (d) => String(d.charCodeAt(0) - 0x0966))
+    .replace(/(\d),(\d)/g, '$1$2')
+    .replace(/[\u20B9\u0964]/g, ' ');
+  for (const [dev, roman] of DEV_WORDS) s = s.split(dev).join(' ' + roman + ' ');
+  return s.replace(/[.,?!]+\s*$/, '').replace(/\s+/g, ' ').trim();
+}
+
 /**
  * Main entry point. One utterance in, one instruction out.
  * @param {string} text spoken transcript
  * @param {object} ctx { marketId, lastItemKey, lastQuoted, lastQuantity, pendingConfirm, lastLanguage }
  */
 export function understand(text, ctx = {}) {
-  const raw = String(text || '').trim();
+  const raw = cleanInput(text);
   const tokens = normalize(raw);
   const mix = languageMix(raw);
   const out = {
