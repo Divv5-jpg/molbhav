@@ -1,0 +1,15 @@
+services:
+  molbhav:
+    build: .
+    container_name: molbhav
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      # Optional. The app runs fully without these - every AI feature
+      # degrades to the built-in rules engine or shows "key not set".
+      LLM_API_KEY: "${LLM_API_KEY:-}"
+      LLM_BASE_URL: "${LLM_BASE_URL:-}"
+      LLM_MODEL: "${LLM_MODEL:-}"
+      STT_API_KEY: "${STT_API_KEY:-}"
+    restart: unless-stopped

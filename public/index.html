@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MolBhav — bargain in your own words</title>
+  <meta name="description" content="Voice-first bargaining assistant for Indian street markets. Say the price, get a fair range and a counter in Hinglish or your language." />
+  <meta name="theme-color" content="#fffaf0" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">₹</span>
+        <span>MolBhav</span>
+      </div>
+      <label class="market-pill">
+        <span class="sr-only">Market</span>
+        <select id="marketSelect">
+          <option value="">Set market</option>
+        </select>
+      </label>
+    </header>
+
+    <main class="stage">
+      <div class="status" id="status" data-mode="idle">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="statusText">Tap to start</span>
+      </div>
+
+      <button id="mic" class="mic" type="button" aria-label="Start talking" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z" fill="currentColor" />
+          <path d="M5.5 11a6.5 6.5 0 0 0 13 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M12 17.5V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="mic-label" id="micLabel">Talk</span>
+      </button>
+
+      <p class="caption" id="caption" aria-live="polite">Say your market, then what the seller asked.</p>
+
+      <div class="chips">
+        <div class="chip">
+          <span class="chip-k">Last price</span>
+          <span class="chip-v" id="lastPrice">—</span>
+        </div>
+        <div class="chip">
+          <span class="chip-k">Item</span>
+          <span class="chip-v" id="lastItem">—</span>
+        </div>
+      </div>
+
+      <div class="quick" role="group" aria-label="Quick commands">
+        <button class="qbtn" type="button" data-say="kam karo">kam karo</button>
+        <button class="qbtn" type="button" data-say="chhod du">chhod du</button>
+        <button class="qbtn" type="button" data-say="phir se bolo">phir se bolo</button>
+      </div>
+
+      <button id="typeToggle" class="link" type="button">Type instead</button>
+
+      <form id="fallback" class="fallback" hidden>
+        <label for="typed">Type what you said</label>
+        <div class="row">
+          <input id="typed" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+                 placeholder="cotton kurti barah sau bol raha hai" />
+          <button type="submit">Send</button>
+        </div>
+        <p class="hint" id="fallbackHint">Hinglish, Hindi words or digits all work.</p>
+      </form>
+    </main>
+
+    <section class="history" aria-label="Saved deals">
+      <h2>Saved deals <span class="count" id="dealCount">0</span></h2>
+      <p class="sample-note">Fair ranges are sample data, not live market prices.</p>
+      <ul id="historyList"></ul>
+      <p class="empty" id="historyEmpty">No deals yet. Say &ldquo;five fifty mein le liya&rdquo; after you buy.</p>
+    </section>
+
+    <details class="settings">
+      <summary>Settings &amp; data</summary>
+      <div class="settings-body">
+        <label class="field">
+          <span>Speech recognition language</span>
+          <select id="sttLang">
+            <option value="hi-IN">Hindi (India)</option>
+            <option value="en-IN">English (India)</option>
+            <option value="kn-IN">Kannada (India)</option>
+            <option value="ta-IN">Tamil (India)</option>
+            <option value="te-IN">Telugu (India)</option>
+          </select>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="whisperToggle" />
+          <span>Server transcription fallback (only used if this browser has no speech recognition; audio is forwarded, never stored)</span>
+        </label>
+
+        <p class="ai-status" id="aiStatus">AI model: checking…</p>
+
+        <p class="notice" id="sampleNotice">
+          Sample data: fair ranges for 15 everyday items in Lajpat Nagar, Sarojini Nagar and Commercial Street.
+          These are illustrative, not live market research.
+        </p>
+
+        <button id="resetDeals" class="link danger" type="button">Clear saved deals</button>
+      </div>
+    </details>
+  </div>
+
+  <noscript>MolBhav needs JavaScript for speech and saved deals.</noscript>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

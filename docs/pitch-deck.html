@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>MolBhav  -  pitch deck</title>
+<style>
+  @page { size: 297mm 167mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #efe7d8; }
+  body {
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #14110c;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 297mm;
+    height: 167mm;
+    padding: 14mm 16mm;
+    background: #fffaf0;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .kicker {
+    font-size: 8.4pt; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 700; color: #0f6b43; margin: 0 0 3mm;
+  }
+  h1 { font-size: 30pt; line-height: 1.06; margin: 0 0 5mm; letter-spacing: -0.02em; }
+  h2 { font-size: 21pt; line-height: 1.1; margin: 0 0 6mm; letter-spacing: -0.015em; }
+  p { font-size: 11.4pt; line-height: 1.42; margin: 0 0 3.4mm; }
+  .lede { font-size: 13.5pt; line-height: 1.4; color: #3d372c; max-width: 215mm; }
+  .muted { color: #5f574a; }
+  .small { font-size: 9pt; line-height: 1.35; color: #5f574a; }
+  .foot {
+    position: absolute; left: 16mm; right: 16mm; bottom: 8mm;
+    display: flex; justify-content: space-between;
+    font-size: 7.6pt; letter-spacing: 0.1em; text-transform: uppercase; color: #8a8172;
+  }
+  .cols { display: flex; gap: 12mm; flex: 1; }
+  .col { flex: 1; }
+  .card {
+    background: #ffffff; border: 1px solid #e6dcc9; border-radius: 4mm;
+    padding: 5mm 6mm; margin-bottom: 4mm;
+  }
+  .card h3 { font-size: 11.6pt; margin: 0 0 1.6mm; letter-spacing: -0.01em; }
+  .card p { font-size: 9.8pt; margin: 0; line-height: 1.4; color: #3d372c; }
+  ul { margin: 0 0 4mm; padding-left: 5mm; }
+  li { font-size: 11pt; line-height: 1.45; margin-bottom: 2.4mm; }
+  .big-num { font-size: 26pt; font-weight: 800; letter-spacing: -0.02em; color: #0f6b43; line-height: 1; }
+  .step { display: flex; gap: 4mm; margin-bottom: 3.2mm; }
+  .step-n {
+    flex: 0 0 8mm; height: 8mm; border-radius: 50%; background: #14110c; color: #ffe9b8;
+    display: flex; align-items: center; justify-content: center; font-size: 10pt; font-weight: 800;
+  }
+  .step p { margin: 0.6mm 0 0; font-size: 10.4pt; }
+  .step b { font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.4pt; }
+  th {
+    text-align: left; font-size: 7.6pt; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #5f574a; border-bottom: 1.4px solid #14110c; padding: 0 3mm 2mm 0;
+  }
+  td { padding: 2.6mm 3mm 2.6mm 0; border-bottom: 1px solid #e6dcc9; vertical-align: top; line-height: 1.35; }
+  td:first-child { font-weight: 700; width: 34mm; }
+  .quote {
+    font-size: 13pt; line-height: 1.35; font-weight: 600; color: #14110c;
+    border-left: 3px solid #0f6b43; padding-left: 5mm; margin: 0 0 5mm; max-width: 205mm;
+  }
+  .pill {
+    display: inline-block; background: #e6f2ea; color: #0f6b43; border-radius: 999px;
+    padding: 1.2mm 3.4mm; font-size: 8.2pt; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; margin-right: 2mm;
+  }
+  .demo { font-family: "Consolas", monospace; font-size: 9.4pt; line-height: 1.5; }
+  .tag { color: #0f6b43; font-weight: 700; }
+  .col-6 { width: 60%; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide" style="justify-content: center;">
+  <p class="kicker">Hackathon prototype | November 2026</p>
+  <h1>MolBhav</h1>
+  <p class="lede" style="font-size: 19pt; max-width: 190mm; margin-bottom: 7mm;">
+    A voice-first bargaining assistant for Indian street markets.
+    Press one button, say what the seller asked, hear the fair price and the counter
+     -  in your own language mix.
+  </p>
+  <p class="small" style="max-width: 190mm;">
+    Runs with no API keys and no account. One command to start: <b>docker compose up</b> -> localhost:3000.
+  </p>
+  <div class="foot"><span>MolBhav</span><span>1 / 7</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="kicker">Problem</p>
+  <h2>Price knowledge is local. The buyer usually is not.</h2>
+  <div class="cols">
+    <div class="col">
+      <p class="quote">“Barah sau” for a kurti worth 450-600. You cannot tell, so you pay.</p>
+      <p>
+        Bargaining knowledge in Indian street markets lives in the heads of people who
+        have shopped that lane for years. It is oral, local, and language-bound. If you
+        moved city last month, you are starting from zero at every stall.
+      </p>
+      <p>
+        The result is routine overpayment  -  often 30-100% above what a local pays for
+        the same item, in the same minute.
+      </p>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>Why nothing fixes it today</h3>
+        <p>Price apps show online prices, not stall prices. Google does not know what a
+        Sarojini vendor will accept on a Tuesday evening.</p>
+      </div>
+      <div class="card">
+        <h3>Why language blocks everything</h3>
+        <p>Even when you know the number, you do not know how to say “that is too much”
+        politely in Kannada, Tamil or Bengali. So you pay and leave.</p>
+      </div>
+      <div class="card">
+        <h3>Why it is urgent, not cosmetic</h3>
+        <p>Street markets are where students, new migrants and travellers spend most of
+        their discretionary money. Overpaying is a tax on being new.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Problem</span><span>2 / 7</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">Solution</p>
+  <h2>One button. Five things it does hands-free.</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="step"><div class="step-n">1</div><p><b>Remembers the market.</b> “Lajpat Nagar”  -  confirmed aloud, kept for the session and across visits.</p></div>
+      <div class="step"><div class="step-n">2</div><p><b>Judges a quote.</b> “cotton kurti barah sau bol raha hai” -> <span class="tag">Fair 450-600. Counter 400, settle near 550.</span></p></div>
+      <div class="step"><div class="step-n">3</div><p><b>Handles bundles.</b> “do ke liye one thousand” -> <span class="tag">500 each is fair, offer 900 for both.</span></p></div>
+      <div class="step"><div class="step-n">4</div><p><b>Speaks the local phrase.</b> “Tell him politely in Kannada that 800 is too high, I’ll pay 500” -> the sentence in Kannada, repeated slowly on “phir se bolo”.</p></div>
+      <div class="step"><div class="step-n">5</div><p><b>Logs the deal.</b> “five fifty mein le liya” -> <span class="tag">Done, saved</span>  -  item, market, asked, paid, time.</p></div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>Voice is the interface, the screen is secondary</h3>
+        <p>You are standing at a stall with earphones in and bags in your hands. Replies are
+        under 20 words, calm, in the language mix you used, and never a list or markdown.</p>
+      </div>
+      <div class="card">
+        <h3>It is honest when it is unsure</h3>
+        <p>Unclear number -> “Barah sau, sahi?” Unclear speech -> “Thoda dobara bolo”, then a
+        text box. Rare item -> wide range, “Pakka nahi hai”, check two more stalls.
+        Price already fair -> says so.</p>
+      </div>
+      <div class="card">
+        <h3>It assumes the market is loud and the network is bad</h3>
+        <p>Everything works offline in the browser. No audio is recorded; only logged deals
+        are saved, as text, on the device.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Solution</span><span>3 / 7</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">Who it is for</p>
+  <h2>The newest person in the lane.</h2>
+  <div class="cols">
+    <div class="col">
+      <ul>
+        <li><b>Students, 18-26</b> in metro colleges  -  first time living away from home, buying clothes, bedding, shoes, phone repairs.</li>
+        <li><b>New-city movers</b>  -  first job, first rented flat, need everything and know no local rates.</li>
+        <li><b>Travellers, domestic and foreign</b>  -  three days in a city, no time to learn the range, obvious outsider.</li>
+        <li><b>Everyday repair-stall and auto-stand users</b>  -  screen repair, shoe repair, short auto rides.</li>
+      </ul>
+      <p class="small">
+        Same person, repeated use: a student bargains 3-6 times a month, not once a year.
+      </p>
+    </div>
+    <div class="col col-6">
+      <div class="card">
+        <h3>How many there could be</h3>
+        <p>
+          India has an estimated <b>10-13 million street vendors</b> (NASVI / ILO estimates),
+          serving hundreds of millions of urban shoppers.
+        </p>
+        <p style="margin-top: 2.6mm;">
+          Bottom-up, our first two cities: Delhi NCR + Bengaluru about  <b>40 million urban adults</b>.
+          If 5% bargain at street markets monthly, that is <b>~2 million monthly users</b>.
+          A modest 1% is still 400,000.
+        </p>
+        <p class="small" style="margin-top: 2.6mm;">
+          Estimate, not a measured market. Validating it is the first job after launch.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Why they adopt</h3>
+        <p>First use pays for itself in one purchase. The value is a saved Rs 200 and not
+        being cheated, not a dashboard.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Users</span><span>4 / 7</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">What it depends on</p>
+  <h2>Three dependencies. None of them can stop the app.</h2>
+  <table>
+    <tr><th>Dependency</th><th>What we use</th><th>If it gets costly or breaks</th></tr>
+    <tr>
+      <td>Speech in</td>
+      <td>Browser <b>SpeechRecognition</b>, hi-IN / en-IN. Free, built into the device.</td>
+      <td>Firefox has none and loud markets hurt accuracy. We already fall back to a
+      transcript + text box after two misses, and support an optional Whisper endpoint.
+      Typing completes the whole flow.</td>
+    </tr>
+    <tr>
+      <td>Speech out</td>
+      <td>Browser <b>speechSynthesis</b> with the device’s Hindi / regional voices. Free.</td>
+      <td>Many phones have no Kannada or Tamil voice. Then we speak a roman
+      transliteration with the Hindi voice and show both scripts on screen, so the
+      sentence is never lost.</td>
+    </tr>
+    <tr>
+      <td>Language model</td>
+      <td><b>Optional</b>, any OpenAI-compatible endpoint. Two calls: transcript -> strict
+      JSON (intent, item, price, quantity, market, language), then one short spoken sentence.</td>
+      <td>Estimated Rs 0.05-0.20 per utterance. If it is slow, expensive or down, the
+      <b>built-in rules engine</b> answers in milliseconds from sample data: prices and
+      counters never come from a model. A 3-second timeout returns an approximate answer
+      and says so.</td>
+    </tr>
+    <tr>
+      <td>Price data</td>
+      <td>Sample file: 15 items × 3 markets (Lajpat Nagar, Sarojini Nagar, Commercial Street),
+      each with a fair low and high. Labelled as sample data in the app.</td>
+      <td>The prototype is honest about coverage: unknown item -> wide range, “Pakka nahi
+      hai”. Logged deals nudge ranges +/-12%. Next step is crowd-sourced prices from real
+      purchases, which is also the moat.</td>
+    </tr>
+  </table>
+  <p class="small" style="margin-top: 3mm;">
+    Deliberate design rule: the model may only change <i>wording</i>. Every rupee the app says is
+    computed from data and rules, so a bad model day cannot give bad advice.
+  </p>
+  <div class="foot"><span>Dependencies</span><span>5 / 7</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="kicker">Launch plan</p>
+  <h2>Win three lanes before touching ten cities.</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="card">
+        <h3>Weeks 1-4 | First 100 users</h3>
+        <p>Three Delhi and Bengaluru campuses plus PG/hostel WhatsApp groups. Run “bargain walks”
+        at Lajpat Nagar and Sarojini Nagar on weekend mornings: we go with 20 students, log
+        every deal, and measure rupees saved on the spot.</p>
+      </div>
+      <div class="card">
+        <h3>Weeks 4-8 | Loop that spreads itself</h3>
+        <p>A saved-deal card the user can share (“saved Rs 650 on a kurti”). Short reels of real
+        bargains in Hindi and Kannada, seeded in r/delhi, r/bangalore, college fests and
+        travel groups. Every share shows a real number, not a slogan.</p>
+      </div>
+      <div class="card">
+        <h3>Months 3-6 | Depth, then breadth</h3>
+        <p>Add markets city by city  -  Chandni Chowk, Chickpet, Commercial Street first because
+        we have users there. Coverage comes from logged deals, so density beats map size.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>How it grows without paid acquisition</h3>
+        <p>
+          <b>1.</b> One student saves money, tells the room.<br />
+          <b>2.</b> The shared card carries the proof and the link.<br />
+          <b>3.</b> Travel creators use it on camera; their audience installs it before a trip.<br />
+          <b>4.</b> Each new market makes the next user’s first answer better.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Money, later</h3>
+        <p>Core bargaining stays free. Later: city data packs, partnerships with travel and
+        student apps, and clearly labelled listings for shops that agree to fair prices.
+        No ads inside a negotiation.</p>
+      </div>
+      <div class="card">
+        <h3>What we measure</h3>
+        <p>Deals logged per active user, average rupees saved per deal, and the share of
+        negotiations completed without typing.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Launch</span><span>6 / 7</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="kicker">Where it stands</p>
+  <h2>A working prototype, not a mockup.</h2>
+  <div class="cols">
+    <div class="col">
+      <ul>
+        <li>All five voice steps work hands-free in Hinglish, plus <b>kam karo</b>, <b>chhod du</b>, <b>phir se bolo</b>.</li>
+        <li>Hindi number words: paanch sau, dedh sau, dhai sau, saade chaar sau, paune do sau, barah sau, do hazaar paanch sau; digits and “five fifty”.</li>
+        <li>Read-back for low-confidence prices, two-strike speech fallback, ambiguous-item question, honest “Pakka nahi hai”.</li>
+        <li>13 languages in the phrasebook, with roman fallback when a voice is missing.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h3>Built for this hackathon</h3>
+        <p>~3,100 lines of own code across the language engine, pricing rules, voice loop and UI.
+        16 automated tests on the engine. Docker start in one command, no keys required,
+        no default server page.</p>
+      </div>
+      <div class="card">
+        <h3>Next, in order</h3>
+        <p>1. Real price data from 200 logged deals in two lanes.<br />
+        2. Three more languages for phrase help.<br />
+        3. Crowd-sourced range updates from actual purchases.</p>
+      </div>
+      <p class="small">
+        Prototype scope: sample prices, browser speech only. The full product  -  live price
+        graph, vendor memory, offline packs  -  is the finale.
+      </p>
+    </div>
+  </div>
+  <div class="foot"><span>Status</span><span>7 / 7</span></div>
+</section>
+
+</body>
+</html>
